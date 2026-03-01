@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <!-- Lotus / Zen symbol -->
+  <g transform="translate(64,68)" fill="white" opacity="0.95">
+    <!-- Center petal -->
+    <ellipse cx="0" cy="-18" rx="8" ry="22" />
+    <!-- Left petals -->
+    <ellipse cx="-16" cy="-12" rx="7" ry="20" transform="rotate(25, -16, -12)" />
+    <ellipse cx="-28" cy="-2" rx="6" ry="17" transform="rotate(50, -28, -2)" />
+    <!-- Right petals -->
+    <ellipse cx="16" cy="-12" rx="7" ry="20" transform="rotate(-25, 16, -12)" />
+    <ellipse cx="28" cy="-2" rx="6" ry="17" transform="rotate(-50, 28, -2)" />
+    <!-- Base arc -->
+    <path d="M-32,10 Q-16,22 0,16 Q16,22 32,10" stroke="white" stroke-width="3" fill="none" />
+  </g>
+  <!-- Play triangle accent -->
+  <polygon points="56,82 56,94 66,88" fill="white" opacity="0.5"/>
+</svg>

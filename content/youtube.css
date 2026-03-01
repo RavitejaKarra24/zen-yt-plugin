@@ -1,0 +1,237 @@
+/* ══════════════════════════════════════════════════════════════════
+   YouTube Zen: Player Widget (below the video on watch pages)
+   NOT inside the player — its own row so nothing gets clipped.
+   ══════════════════════════════════════════════════════════════════ */
+
+.yt-zen-player-widget {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px;
+  margin: 0;
+  background: #18181b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Roboto", "Arial", sans-serif;
+  z-index: 100;
+}
+
+/* Light mode */
+html:not([dark]) .yt-zen-player-widget {
+  background: #f0f0f0;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.yt-zen-pw-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #a78bfa;
+  user-select: none;
+}
+
+.yt-zen-pw-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #aaa;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* Player widget buttons are a bit bigger */
+.yt-zen-player-widget .yt-zen-tier-btn {
+  width: 40px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.yt-zen-player-widget .yt-zen-tier-icon {
+  font-size: 20px;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Card Hover Overlay (feed / search / channel / sidebar)
+   Visibility controlled by JS via .visible class, not CSS :hover.
+   ══════════════════════════════════════════════════════════════════ */
+
+.yt-zen-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.6) 60%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+/* JS toggles this class on mouseenter / mouseleave */
+.yt-zen-card-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Green flash on rate */
+.yt-zen-card-overlay.flash {
+  opacity: 1;
+  pointer-events: auto;
+  background: linear-gradient(
+    to top,
+    rgba(34, 197, 94, 0.6) 0%,
+    transparent 100%
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Shared: Rating Bar & Tier Buttons
+   ══════════════════════════════════════════════════════════════════ */
+
+.yt-zen-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.yt-zen-tier-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+  outline: none;
+}
+
+html:not([dark]) .yt-zen-tier-btn {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.yt-zen-tier-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.2);
+}
+
+html:not([dark]) .yt-zen-tier-btn:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.yt-zen-tier-icon {
+  font-size: 17px;
+  line-height: 1;
+  filter: grayscale(0.3);
+  transition: filter 0.15s ease;
+}
+
+.yt-zen-tier-btn:hover .yt-zen-tier-icon {
+  filter: grayscale(0);
+}
+
+/* Active tier */
+.yt-zen-tier-btn.active {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.1);
+}
+
+html:not([dark]) .yt-zen-tier-btn.active {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.yt-zen-tier-btn.active .yt-zen-tier-icon {
+  filter: grayscale(0);
+}
+
+/* Per-tier glow */
+.yt-zen-tier-btn[data-rating="1"].active {
+  box-shadow: 0 0 0 2px #ef4444, 0 0 10px rgba(239, 68, 68, 0.5);
+}
+.yt-zen-tier-btn[data-rating="2"].active {
+  box-shadow: 0 0 0 2px #f97316, 0 0 10px rgba(249, 115, 22, 0.5);
+}
+.yt-zen-tier-btn[data-rating="3"].active {
+  box-shadow: 0 0 0 2px #6b7280, 0 0 10px rgba(107, 114, 128, 0.5);
+}
+.yt-zen-tier-btn[data-rating="4"].active {
+  box-shadow: 0 0 0 2px #22c55e, 0 0 10px rgba(34, 197, 94, 0.5);
+}
+.yt-zen-tier-btn[data-rating="5"].active {
+  box-shadow: 0 0 0 2px #eab308, 0 0 10px rgba(234, 179, 8, 0.5);
+}
+
+/* Dimmed when another is selected */
+.yt-zen-tier-btn.dimmed {
+  opacity: 0.4;
+}
+.yt-zen-tier-btn.dimmed:hover {
+  opacity: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Persistent Badge (top-left corner of rated video cards)
+   ══════════════════════════════════════════════════════════════════ */
+
+.yt-zen-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--badge-color, #6b7280);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  z-index: 200;
+  pointer-events: none;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Compact sidebar videos — smaller buttons
+   ══════════════════════════════════════════════════════════════════ */
+
+ytd-compact-video-renderer .yt-zen-card-overlay .yt-zen-tier-btn {
+  width: 28px;
+  height: 24px;
+}
+ytd-compact-video-renderer .yt-zen-card-overlay .yt-zen-tier-icon {
+  font-size: 14px;
+}
+ytd-compact-video-renderer .yt-zen-badge {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  top: 4px;
+  left: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Animation
+   ══════════════════════════════════════════════════════════════════ */
+
+@keyframes zenPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(1.1); }
+}
+
+.yt-zen-tier-btn.active {
+  animation: zenPop 0.2s ease;
+}

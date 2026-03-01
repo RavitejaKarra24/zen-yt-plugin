@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Zen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <img src="../icons/icon-48.png" alt="" class="header-icon">
+      <h1>YouTube Zen</h1>
+    </div>
+    <p class="header-tagline">Curate your feed. Find your signal.</p>
+  </header>
+
+  <!-- Stats Dashboard -->
+  <section class="stats" id="stats">
+    <div class="stat-card stat-total">
+      <span class="stat-number" id="stat-total">0</span>
+      <span class="stat-label">Rated</span>
+    </div>
+    <div class="stat-card stat-channels">
+      <span class="stat-number" id="stat-channels">0</span>
+      <span class="stat-label">Channels</span>
+    </div>
+  </section>
+
+  <section class="tier-bars" id="tier-bars">
+    <!-- Filled by JS -->
+  </section>
+
+  <!-- Filter & Search -->
+  <section class="controls">
+    <input type="text" id="search" class="search-input" placeholder="Search videos or channels...">
+    <div class="filter-pills" id="filter-pills">
+      <button class="pill active" data-filter="all">All</button>
+      <button class="pill" data-filter="1">⛈ Chaos</button>
+      <button class="pill" data-filter="2">🗑 Clutter</button>
+      <button class="pill" data-filter="3">🌊 Drift</button>
+      <button class="pill" data-filter="4">✨ Clarity</button>
+      <button class="pill" data-filter="5">🪷 Zen</button>
+    </div>
+  </section>
+
+  <!-- Video List -->
+  <section class="video-list" id="video-list">
+    <div class="empty-state" id="empty-state">
+      <p>No rated videos yet.</p>
+      <p class="muted">Go to YouTube and rate some videos!</p>
+    </div>
+  </section>
+
+  <!-- Footer Actions -->
+  <footer class="footer">
+    <button id="btn-export" class="footer-btn" title="Export ratings as JSON">
+      ↓ Export
+    </button>
+    <button id="btn-import" class="footer-btn" title="Import ratings from JSON">
+      ↑ Import
+    </button>
+    <input type="file" id="import-file" accept=".json" style="display:none">
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
